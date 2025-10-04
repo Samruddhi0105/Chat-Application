@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MiniChat — Real-time Chat (Browser Demo)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>MiniChat</h1>
+        <small>Frontend-only demo • BroadcastChannel</small>
+      </div>
+
+      <section class="auth">
+        <label>Choose username</label>
+        <input id="usernameInput" placeholder="e.g. samruddhi" maxlength="20" />
+        <button id="joinBtn">Join</button>
+        <div id="authError" class="error"></div>
+      </section>
+
+      <section class="rooms-section">
+        <div class="rooms-header">
+          <label>Rooms</label>
+          <button id="createRoomBtn">+ New</button>
+        </div>
+        <ul id="roomsList" class="rooms-list"></ul>
+        <div class="room-create" id="roomCreateBox" hidden>
+          <input id="newRoomName" placeholder="room name" maxlength="30" />
+          <button id="addRoomConfirm">Add</button>
+          <button id="addRoomCancel">Cancel</button>
+        </div>
+      </section>
+
+      <section class="presence">
+        <label>Users in room</label>
+        <ul id="usersInRoom"></ul>
+      </section>
+
+      <footer class="sidebar-footer">
+        <small>Tip: Open multiple tabs to demo real-time chat (same browser).</small>
+      </footer>
+    </aside>
+
+    <main class="chat-area">
+      <header class="chat-header">
+        <div>
+          <h2 id="roomTitle">No room selected</h2>
+          <div id="roomMeta" class="meta"></div>
+        </div>
+        <div class="search-and-format">
+          <input id="searchMsgs" placeholder="Search messages..." />
+        </div>
+      </header>
+
+      <section id="messages" class="messages" tabindex="0"></section>
+
+      <div class="composer">
+        <div class="format-toolbar">
+          <button data-format="bold"><b>B</b></button>
+          <button data-format="italic"><i>I</i></button>
+          <button data-format="link">Link</button>
+        </div>
+
+        <textarea id="messageInput" placeholder="Type your message... (supports **bold** and *italic* )"></textarea>
+        <div class="composer-actions">
+          <label><input id="anonymousToggle" type="checkbox"> Send anonymously</label>
+          <button id="sendBtn" class="primary">Send</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <audio id="ping" src="" hidden></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
